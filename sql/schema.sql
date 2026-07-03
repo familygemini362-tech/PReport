@@ -50,6 +50,13 @@ create policy "admin can update reports"
   using (true)
   with check (true);
 
+-- Only logged-in admins can delete reports (single or bulk by age).
+drop policy if exists "admin can delete reports" on public.reports;
+create policy "admin can delete reports"
+  on public.reports for delete
+  to authenticated
+  using (true);
+
 -- ---------- Public view (no personal contact info) ----------
 -- Used by the public stats/dashboard page — safe to expose to anon.
 -- NOTE: intentionally created WITHOUT security_invoker, so it runs with the

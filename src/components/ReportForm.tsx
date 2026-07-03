@@ -72,7 +72,7 @@ export default function ReportForm({ onSubmitted }: Props) {
     >
       <div>
         <h2 className="text-xl font-bold text-slate-800 sm:text-2xl">แจ้งปัญหาห้องเรียน</h2>
-        <p className="mt-1 text-sm text-slate-500">พบปัญหาอะไร แจ้งได้เลย เจ้าหน้าที่จะรับเรื่องและดำเนินการให้เร็วที่สุด</p>
+        <p className="mt-1 text-sm text-slate-500">พบปัญหาอะไร แจ้งได้เลย สมาชิกสภานักเรียนจะรับเรื่องและดำเนินการให้เร็วที่สุด</p>
       </div>
 
       <div>
@@ -200,7 +200,7 @@ export default function ReportForm({ onSubmitted }: Props) {
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-3xl bg-white/95 text-center backdrop-blur">
           <CircleCheck size={44} className="text-emerald-500" />
           <p className="font-semibold text-slate-800">ส่งรายงานเรียบร้อยแล้ว</p>
-          <p className="text-sm text-slate-500">เจ้าหน้าที่จะตรวจสอบและรับเรื่องโดยเร็วที่สุด</p>
+          <p className="text-sm text-slate-500">สมาชิกสภานักเรียนจะตรวจสอบและรับเรื่องโดยเร็วที่สุด</p>
         </div>
       )}
     </form>

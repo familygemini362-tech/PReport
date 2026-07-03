@@ -16,7 +16,7 @@ export default function Header() {
           className="flex items-center gap-1.5 rounded-full border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 transition hover:border-brand-300 hover:text-brand-700 sm:text-sm"
         >
           <ShieldCheck size={16} />
-          สำหรับเจ้าหน้าที่
+          สำหรับสมาชิกสภานักเรียน
         </Link>
       </div>
     </header>

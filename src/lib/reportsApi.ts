@@ -88,3 +88,27 @@ export function markFixed(id: string, note: string | null): Promise<void> {
 export function rejectReport(id: string, note: string): Promise<void> {
   return setStatus(id, { status: 'rejected' as ReportStatus, admin_note: note, resolved_at: new Date().toISOString() })
 }
+
+export async function deleteReport(id: string): Promise<void> {
+  if (!isSupabaseConfigured) {
+    mockStore.remove(id)
+    return
+  }
+  const { error } = await supabase.from('reports').delete().eq('id', id)
+  if (error) throw error
+}
+
+// Deletes all reports created more than `days` ago. Returns how many were removed.
+export async function deleteReportsOlderThan(days: number): Promise<number> {
+  const cutoff = new Date()
+  cutoff.setDate(cutoff.getDate() - days)
+  const cutoffIso = cutoff.toISOString()
+
+  if (!isSupabaseConfigured) {
+    return mockStore.removeBefore(cutoffIso)
+  }
+
+  const { data, error } = await supabase.from('reports').delete().lt('created_at', cutoffIso).select('id')
+  if (error) throw error
+  return data?.length ?? 0
+}

@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { LoaderCircle, LockKeyhole, School } from 'lucide-react'
+import { Link, useNavigate } from 'react-router-dom'
+import { ArrowLeft, LoaderCircle, LockKeyhole, School } from 'lucide-react'
 import { supabase, isSupabaseConfigured } from '../lib/supabase'
 import { useAuth } from '../hooks/useAuth'
 
@@ -26,13 +26,22 @@ export default function AdminLogin() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-900 px-4">
+    <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-slate-900 px-4">
+      <div className="w-full max-w-sm">
+        <Link
+          to="/"
+          className="flex items-center gap-1.5 text-sm font-medium text-white/60 transition hover:text-white"
+        >
+          <ArrowLeft size={16} />
+          กลับหน้าแรก
+        </Link>
+      </div>
       <div className="w-full max-w-sm rounded-3xl bg-white p-8 shadow-2xl">
         <div className="mb-6 flex flex-col items-center text-center">
           <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-600 text-white">
             <School size={22} />
           </span>
-          <h1 className="mt-3 text-lg font-bold text-slate-800">เข้าสู่ระบบเจ้าหน้าที่</h1>
+          <h1 className="mt-3 text-lg font-bold text-slate-800">เข้าสู่ระบบสมาชิกสภานักเรียน</h1>
           <p className="mt-1 text-xs text-slate-500">สำหรับผู้ดูแลรับเรื่องและติดตามการแก้ไขปัญหา</p>
         </div>
 

@@ -56,3 +56,14 @@ export function update(id: string, patch: Partial<Report>): void {
   all[idx] = { ...all[idx], ...patch }
   save(all)
 }
+
+export function remove(id: string): void {
+  save(load().filter((r) => r.id !== id))
+}
+
+export function removeBefore(cutoffIso: string): number {
+  const all = load()
+  const kept = all.filter((r) => r.created_at >= cutoffIso)
+  save(kept)
+  return all.length - kept.length
+}
